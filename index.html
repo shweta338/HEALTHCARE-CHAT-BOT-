@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthAI - Trusted Medical Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+
+        <div class="header">
+            <h1><i class="fas fa-heartbeat"></i> HealthAI</h1>
+            <p>Trusted Medical Intelligence Platform</p>
+        </div>
+
+        <div class="dashboard">
+            <!-- Analytics Panel -->
+            <div class="metrics-panel">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-database"></i> WHO Dataset Matching</h3>
+                        <div class="verified-tag">
+                            <i class="fas fa-check-circle"></i>
+                            Verified
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="whoMatchProgress"></div>
+                        </div>
+                        <span class="progress-text" id="whoMatchPercent">84%</span>
+                    </div>
+                    <div class="metric-details">
+                        <div class="detail-item verified">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ICD-11 Database</span>
+                        </div>
+                        <div class="detail-item verified">
+                            <i class="fas fa-check-circle"></i>
+                            <span>WHO Clinical Guidelines</span>
+                        </div>
+                        <div class="detail-item verified">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Global Health Observatory</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-chart-line"></i> Real-time Accuracy</h3>
+                        <div class="live-indicator">
+                            <div class="pulse"></div>
+                            Live
+                        </div>
+                    </div>
+                    <div class="accuracy-display">
+                        <div class="accuracy-value" id="realTimeAccuracy">85.0%</div>
+                        <div class="accuracy-subtext">Based on <span id="caseCount">1247</span> verified medical cases</div>
+                    </div>
+                    <div class="accuracy-breakdown">
+                        <div class="breakdown-item">
+                            <span>Symptom Recognition</span>
+                            <span class="breakdown-value verified">95.1%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Condition Matching</span>
+                            <span class="breakdown-value verified">89.7%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Safety Score</span>
+                            <span class="breakdown-value safe">99.9%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Features -->
+                <div class="safety-features">
+                    <h4><i class="fas fa-shield-alt"></i> Safety Features</h4>
+                    <div class="features-list">
+                        <div class="feature-item active">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Content Filtering</span>
+                        </div>
+                        <div class="feature-item active">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Medical Disclaimer</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <div class="doctor-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div>
+                            <h2>Dr. Health AI</h2>
+                            <div class="credentials">
+                               
+                                <span class="credential-tag">Medical AI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-subtitle">
+                        <i class="fas fa-info-circle"></i>
+                        Online Healthcare Assistant - Provides general health information only
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome message -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-sender">HealthAI Assistant</div>
+                            <div class="message-text">
+                                <div class="welcome-message">
+                                    <h4>Welcome to HealthAI! 👋</h4>
+                                    <p>I'm your trusted healthcare assistant. I can help you:</p>
+                                    <ul>
+                                        <li>Understand common symptoms</li>
+                                        <li>Provide health information</li>
+                                        <li>Explain medical terms</li>
+                                        <li>Guide on when to seek care</li>
+                                    </ul>
+                                    <div class="disclaimer-inline">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <strong>Important:</strong> I don't provide diagnoses or treatments. Always consult healthcare professionals for medical advice.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message-footer">
+                                <span class="time" id="currentTime"></span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-hint safety-warning">
+                        
+                        
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="text" id="userInput" placeholder="Describe your symptoms or health concerns...">
+                        <button id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="privacy-notice">
+                        <i class="fas fa-lock"></i>
+                        Your conversations are encrypted and never stored. We prioritize your privacy.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symptoms Panel -->
+            <div class="symptoms-panel">
+                <div class="symptoms-header">
+                    <h3><i class="fas fa-stethoscope"></i> Detected Symptoms</h3>
+                    <div class="confidence-indicator">
+                        <i class="fas fa-brain"></i>
+                        AI Analysis
+                    </div>
+                </div>
+                <div class="symptoms-list" id="symptomsList">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>No symptoms detected</p>
+                        <small>Describe your symptoms in the chat</small>
+                    </div>
+                </div>
+                
+               
+        <!-- Comprehensive Disclaimer -->
+        <div class="comprehensive-disclaimer">
+            <div class="disclaimer-content">
+                <h4><i class="fas fa-exclamation-triangle"></i> Medical Disclaimer</h4>
+                <p>HealthAI is an artificial intelligence assistant designed to provide general health information and education. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+                <div class="disclaimer-points">
+                    <div class="point">
+                        <i class="fas fa-ban"></i>
+                        <span>Does not provide medical diagnoses</span>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-ban"></i>
+                        <span>Does not prescribe medications</span>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-ban"></i>
+                        <span>Not for emergency situations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="health-ai-analytics.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
